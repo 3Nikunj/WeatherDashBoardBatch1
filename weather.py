@@ -47,11 +47,8 @@ def wind_direction(degree):
 
 
 # API Calls
-'''
-geocode api : to get the latitude and longitude of the city
-open meteo api : to get the weather on the latitude and longitude
-'''
-
+# geocode api : to get the latitude and longitude of the city
+# open meteo api : to get the weather on the latitude and longitude
 
 def geocode(city):
     r = requests.get(
@@ -64,18 +61,6 @@ def geocode(city):
 
 
 def fetch_weather(lat, lon):
-    # r = requests.get(
-    #     "https://api.open-meteo.com/v1/forecast",
-    #     params={"latitude": lat, "longitude": lon,
-    #             "current": "temperature_2m,apparent_temperature,"
-    #             "relative_humidity_2m,wind_speed_10m,"
-    #             "wind_direction_10m,precipitation,weathercode,uv_index",
-    #             "hourly": "temperature_2m,precipitation_probability",
-    #             "daily": "temperature_2m_max,temperature_2m_min,"
-    #             "precipitation_sum, weathercode",
-    #             "timezone": "auto", "forecast_days": 7,
-    #             }, timeout=8,
-    # )
     r = requests.get(
         "https://api.open-meteo.com/v1/forecast",
         params={
